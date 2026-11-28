@@ -8,16 +8,17 @@ analysis still decides.
   (accents and punctuation stripped, lower case, no leading "the"), values are presets with a share:
   `"anyma": "melodic:100"`.
 - `curated.json`: a hand-checked list. It wins over the counts. Edit it to fix an artist.
-- `build_artists.py`: builds the list. `check_list.py` runs the same checks the app does.
+- `wikidata_artists.py`: builds the list. `check_list.py` runs the same checks the app does.
 
 ## Where the data comes from
 
-Counts come from the **[Discogs](https://www.discogs.com) monthly data dumps**
-(https://data.discogs.com), released under **CC0** (no rights reserved). Electronic releases are
-counted by their Discogs styles (Acid, Psy-Trance, Hardstyle...); other music by top-level genre from
-the masters dump. Skwelch isn't affiliated with Discogs.
+Genres come from **[Wikidata](https://www.wikidata.org)**, whose structured data is released under
+**CC0** (public domain): each artist's listed genres (property P136) are mapped onto Skwelch's presets
+(`wikidata_artists.py`). The job identifies itself as a bot, runs one query at a time with pauses, and
+backs off when asked, as Wikidata's query service requests.
 
 A GitHub Action rebuilds the list on the 4th of each month, and whenever `curated.json` changes.
+`build_artists.py` can also build from Discogs' CC0 data dumps you've downloaded yourself.
 
 ## Privacy
 

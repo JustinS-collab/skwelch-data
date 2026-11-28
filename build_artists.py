@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """
-Builds artists.json for the Skwelch app: which genre presets each artist's music leans to.
+Builds artists.json for the Skwelch app from Discogs data dumps you've downloaded yourself.
+(The monthly job uses wikidata_artists.py: Discogs doesn't serve its dumps to automated downloads
+from cloud machines, and that's their call. This stays for a local run on files you fetched by hand.)
 
 Sources
   * Discogs monthly data dumps (CC0, https://data.discogs.com): every release's credited artists,
@@ -108,7 +110,7 @@ def open_stream(src):
     """A decompressed XML stream from a URL (streamed, never stored) or a local .gz file."""
     if src.startswith('http'):
         dec = 'pigz -dc' if shutil.which('pigz') else 'gzip -dc'
-        ua = 'Mozilla/5.0 (X11; Linux x86_64) skwelch-data/1.0 (+https://github.com/JustinS-collab/skwelch-data)'
+        ua = 'SkwelchDataBot/1.0 (https://github.com/JustinS-collab/skwelch-data; bot)'
         p = subprocess.Popen(['bash', '-o', 'pipefail', '-c', f'curl -sSfL --retry 5 -A "{ua}" "{src}" | {dec}'],
                              stdout=subprocess.PIPE, bufsize=1 << 20)
         return p.stdout, p
