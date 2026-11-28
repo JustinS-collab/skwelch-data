@@ -108,7 +108,8 @@ def open_stream(src):
     """A decompressed XML stream from a URL (streamed, never stored) or a local .gz file."""
     if src.startswith('http'):
         dec = 'pigz -dc' if shutil.which('pigz') else 'gzip -dc'
-        p = subprocess.Popen(['bash', '-o', 'pipefail', '-c', f'curl -sSfL --retry 5 "{src}" | {dec}'],
+        ua = 'Mozilla/5.0 (X11; Linux x86_64) skwelch-data/1.0 (+https://github.com/JustinS-collab/skwelch-data)'
+        p = subprocess.Popen(['bash', '-o', 'pipefail', '-c', f'curl -sSfL --retry 5 -A "{ua}" "{src}" | {dec}'],
                              stdout=subprocess.PIPE, bufsize=1 << 20)
         return p.stdout, p
     return gzip.open(src, 'rb'), None

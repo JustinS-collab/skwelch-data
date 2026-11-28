@@ -36,22 +36,29 @@ jobs:
           if [ "${{ github.event_name }}" = "push" ]; then
             echo "mode=curated" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          pick=""
-          if [ -n "${{ github.event.inputs.date }}" ]; then pick="${{ github.event.inputs.date }}"; else
-            for m in 0 1 2; do
-              d=$(date -u -d "$(date -u +%Y-%m-01) -${m} month" +%Y%m01)
-              url="https://data.discogs.com/?download=data%2F${d:0:4}%2Fdiscogs_${d}_masters.xml.gz"
-              code=$(curl -sL -r 0-99 -o /tmp/probe --max-time 90 -w '%{http_code}' "$url" || true)
-              echo "Dump $d: HTTP $code, $(head -c 2 /tmp/probe 2>/dev/null | od -An -tx1 | tr -d ' ')"
-              # 200 or 206 and the gzip magic bytes (1f8b): the dump is really there
-              if { [ "$code" = "206" ] || [ "$code" = "200" ]; } && [ "$(head -c 2 /tmp/probe | od -An -tx1 | tr -d ' ')" = "1f8b" ]; then pick=$d; break; fi
+          pick=""; base=""
+          UA="Mozilla/5.0 (X11; Linux x86_64) skwelch-data/1.0 (+https://github.com/JustinS-collab/skwelch-data)"
+          probe() {  # url -> 0 if it's really a gzip dump
+            code=$(curl -sL -A "$UA" -r 0-99 -o /tmp/probe --max-time 90 -w '%{http_code}' "$1" || true)
+            magic=$(head -c 2 /tmp/probe 2>/dev/null | od -An -tx1 | tr -d ' \n' || true)
+            echo "  $code $magic  $1"
+            { [ "$code" = "206" ] || [ "$code" = "200" ]; } && [ "$magic" = "1f8b" ]
+          }
+          if [ -n "${{ github.event.inputs.date }}" ]; then dates="${{ github.event.inputs.date }}"; else
+            dates=$(for m in 0 1 2; do date -u -d "$(date -u +%Y-%m-01) -${m} month" +%Y%m01; done); fi
+          for d in $dates; do
+            y=${d:0:4}
+            for b in "https://discogs-data-dumps.s3.us-west-2.amazonaws.com/data/$y/discogs_${d}_" \
+                     "https://discogs-data-dumps.s3-us-west-2.amazonaws.com/data/$y/discogs_${d}_" \
+                     "https://data.discogs.com/?download=data%2F$y%2Fdiscogs_${d}_"; do
+              if probe "${b}masters.xml.gz"; then pick=$d; base=$b; break 2; fi
             done
-          fi
+          done
           [ -n "$pick" ] || { echo "No dump found"; exit 1; }
           echo "date=$pick" >> "$GITHUB_OUTPUT"
           echo "label=${pick:0:4}-${pick:4:2}-${pick:6:2}" >> "$GITHUB_OUTPUT"
-          echo "releases=https://data.discogs.com/?download=data%2F${pick:0:4}%2Fdiscogs_${pick}_releases.xml.gz" >> "$GITHUB_OUTPUT"
-          echo "masters=https://data.discogs.com/?download=data%2F${pick:0:4}%2Fdiscogs_${pick}_masters.xml.gz" >> "$GITHUB_OUTPUT"
+          echo "releases=${base}releases.xml.gz" >> "$GITHUB_OUTPUT"
+          echo "masters=${base}masters.xml.gz" >> "$GITHUB_OUTPUT"
           echo "mode=full" >> "$GITHUB_OUTPUT"
 
       - name: Skip if this dump is already built
