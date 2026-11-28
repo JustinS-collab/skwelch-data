@@ -1,48 +1,48 @@
 # 2026-11-28
 
-147,827 artist names (99,986 Wikidata artists, 1,281 hand-checked)
+44,935 artist names (22,788 Wikidata artists kept, 77,198 lesser-known non-electronic left out; 1,281 hand-checked)
 
 ## Lead preset
 
-- acid: 68
-- peak: 1,095
+- acid: 69
+- peak: 1,091
 - hardtechno: 36
-- minimal: 59
+- minimal: 57
 - dubtechno: 21
-- melodic: 92
+- melodic: 94
 - hardstyle: 150
 - rawstyle: 25
-- hardcore: 82
+- hardcore: 84
 - uptempo: 39
-- liquid: 344
+- liquid: 362
 - neuro: 34
 - jumpup: 24
 - jungle: 101
-- dubstep: 218
+- dubstep: 224
 - riddim: 49
-- ukg: 150
-- breaks: 113
-- futurebass: 54
-- trap: 55
-- uplifting: 145
-- psy: 184
+- ukg: 153
+- breaks: 114
+- futurebass: 56
+- trap: 47
+- uplifting: 143
+- psy: 183
 - darkpsy: 20
-- progtrance: 245
-- deephouse: 1,573
-- techhouse: 175
+- progtrance: 247
+- deephouse: 1,611
+- techhouse: 173
 - basshouse: 42
-- bigroom: 916
+- bigroom: 934
 - amapiano: 35
-- synthwave: 142
-- electro: 645
-- ambient: 1,403
-- hiphop: 13,673
-- pop: 31,517
-- rock: 37,299
-- acoustic: 7,201
-- jazz: 25,674
-- classical: 18,774
-- latin: 5,355
+- synthwave: 116
+- electro: 650
+- ambient: 1,444
+- hiphop: 3,040
+- pop: 11,511
+- rock: 8,292
+- acoustic: 1,506
+- jazz: 4,827
+- classical: 6,488
+- latin: 843
 - talk: 0
 
 ## Artists per Wikidata genre
