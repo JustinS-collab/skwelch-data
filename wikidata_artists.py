@@ -20,6 +20,7 @@ import urllib.request
 from build_artists import PRESETS, encode, normalise, SKIP
 
 ENDPOINT = 'https://query.wikidata.org/sparql'
+MIN_LINKS_GENERAL = 10
 UA = 'SkwelchDataBot/1.0 (https://github.com/JustinS-collab/skwelch-data; bot) python-urllib'
 
 # Preset -> Wikidata genre labels (English), with how strongly each points at the preset.
@@ -67,10 +68,11 @@ GENRES = {
 }
 
 QUERY = """
-SELECT ?a ?name ?gl WHERE {
+SELECT ?a ?name ?gl ?links WHERE {
   VALUES ?gl { %s }
   ?g rdfs:label ?gl .
-  ?a wdt:P136 ?g .
+  ?a wdt:P136 ?g ;
+     wikibase:sitelinks ?links .
   { ?a wdt:P31 wd:Q5 } UNION { ?a wdt:P31/wdt:P279* wd:Q215380 }
   { ?a rdfs:label ?name } UNION { ?a skos:altLabel ?name }
   FILTER(LANG(?name) = "en")
@@ -120,6 +122,7 @@ def main():
 
     counts = collections.defaultdict(lambda: collections.defaultdict(float))  # artist id -> preset -> weight
     names = collections.defaultdict(set)
+    links = {}
     found = collections.Counter()
     labels = sorted(label_mix)
     for i in range(0, len(labels), 6):
@@ -131,6 +134,7 @@ def main():
             aid = r['a']['value']
             gl = r['gl']['value']
             names[aid].add(r['name']['value'])
+            links[aid] = int(r.get('links', {}).get('value', 0) or 0)
             if (aid, gl) in seen:
                 continue  # one vote per artist per genre, whatever its number of names
             seen.add((aid, gl))
@@ -140,9 +144,17 @@ def main():
         print(f'  {", ".join(chunk)}: {len(rows):,} rows', flush=True)
         time.sleep(3)  # go easy on the service
 
+    # Every electronic artist stays; for pop, rock, jazz and so on, only the well-known ones (Wikipedia
+    # articles in several languages), which keeps the list small enough to sit in the phone's memory.
+    general = {'hiphop', 'pop', 'rock', 'acoustic', 'jazz', 'classical', 'latin', 'talk'}
     out = {}
     merged = collections.defaultdict(lambda: collections.defaultdict(float))
+    dropped = 0
     for aid, mix in counts.items():
+        lead = max(mix, key=mix.get)
+        if lead in general and links.get(aid, 0) < MIN_LINKS_GENERAL:
+            dropped += 1
+            continue
         for n in names[aid]:
             k = normalise(n)
             if k and k not in SKIP and len(k) <= 80:
@@ -171,7 +183,7 @@ def main():
 
     per = collections.Counter(e.split(':')[0] for e in out.values())
     with open(a.stats, 'w', encoding='utf-8') as f:
-        f.write(f'# {a.label}\n\n{len(out):,} artist names ({len(counts):,} Wikidata artists, {len(by):,} hand-checked)\n\n## Lead preset\n\n')
+        f.write(f'# {a.label}\n\n{len(out):,} artist names ({len(counts) - dropped:,} Wikidata artists kept, {dropped:,} lesser-known non-electronic left out; {len(by):,} hand-checked)\n\n## Lead preset\n\n')
         for p in PRESETS:
             f.write(f'- {p}: {per.get(p, 0):,}\n')
         f.write('\n## Artists per Wikidata genre\n\n')
