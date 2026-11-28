@@ -41,7 +41,10 @@ jobs:
             for m in 0 1 2; do
               d=$(date -u -d "$(date -u +%Y-%m-01) -${m} month" +%Y%m01)
               url="https://data.discogs.com/?download=data%2F${d:0:4}%2Fdiscogs_${d}_masters.xml.gz"
-              if curl -sfIL --max-time 60 "$url" > /dev/null; then pick=$d; break; fi
+              code=$(curl -sL -r 0-99 -o /tmp/probe --max-time 90 -w '%{http_code}' "$url" || true)
+              echo "Dump $d: HTTP $code, $(head -c 2 /tmp/probe 2>/dev/null | od -An -tx1 | tr -d ' ')"
+              # 200 or 206 and the gzip magic bytes (1f8b): the dump is really there
+              if { [ "$code" = "206" ] || [ "$code" = "200" ]; } && [ "$(head -c 2 /tmp/probe | od -An -tx1 | tr -d ' ')" = "1f8b" ]; then pick=$d; break; fi
             done
           fi
           [ -n "$pick" ] || { echo "No dump found"; exit 1; }
