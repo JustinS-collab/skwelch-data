@@ -1,0 +1,82 @@
+name: Build the artist list
+
+on:
+  schedule:
+    - cron: '17 6 4 * *'   # the 4th of each month (Discogs publishes on the 1st or so)
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Dump date (YYYYMMDD). Leave empty for the newest.'
+        required: false
+  push:
+    paths: ['curated.json', 'build_artists.py']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install lxml==6.* && sudo apt-get install -y pigz
+
+      - name: Find the newest Discogs dump
+        id: dump
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "mode=curated" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          pick=""
+          if [ -n "${{ github.event.inputs.date }}" ]; then pick="${{ github.event.inputs.date }}"; else
+            for m in 0 1 2; do
+              d=$(date -u -d "$(date -u +%Y-%m-01) -${m} month" +%Y%m01)
+              url="https://data.discogs.com/?download=data%2F${d:0:4}%2Fdiscogs_${d}_masters.xml.gz"
+              if curl -sfIL --max-time 60 "$url" > /dev/null; then pick=$d; break; fi
+            done
+          fi
+          [ -n "$pick" ] || { echo "No dump found"; exit 1; }
+          echo "date=$pick" >> "$GITHUB_OUTPUT"
+          echo "label=${pick:0:4}-${pick:4:2}-${pick:6:2}" >> "$GITHUB_OUTPUT"
+          echo "releases=https://data.discogs.com/?download=data%2F${pick:0:4}%2Fdiscogs_${pick}_releases.xml.gz" >> "$GITHUB_OUTPUT"
+          echo "masters=https://data.discogs.com/?download=data%2F${pick:0:4}%2Fdiscogs_${pick}_masters.xml.gz" >> "$GITHUB_OUTPUT"
+          echo "mode=full" >> "$GITHUB_OUTPUT"
+
+      - name: Skip if this dump is already built
+        id: skip
+        if: steps.dump.outputs.mode == 'full' && github.event_name == 'schedule'
+        run: |
+          have=$(python -c "import json;print(json.load(open('artists.json'))['v'])" 2>/dev/null || echo none)
+          [ "$have" = "${{ steps.dump.outputs.label }}" ] && echo "skip=1" >> "$GITHUB_OUTPUT" || true
+
+      - name: Build from Discogs (streams the dumps, about 1-2 hours)
+        if: steps.dump.outputs.mode == 'full' && steps.skip.outputs.skip != '1'
+        run: |
+          python build_artists.py --curated curated.json --out artists.new.json \
+            --releases "${{ steps.dump.outputs.releases }}" --masters "${{ steps.dump.outputs.masters }}" \
+            --label "${{ steps.dump.outputs.label }}"
+
+      - name: Rebuild with the new curated list (keeps the last Discogs counts)
+        if: steps.dump.outputs.mode == 'curated'
+        run: python merge_curated.py --base artists.json --curated curated.json --out artists.new.json
+
+      - name: Check and publish
+        if: hashFiles('artists.new.json') != ''
+        run: |
+          python check_list.py artists.new.json
+          mv artists.new.json artists.json
+          git config user.name "skwelch-data bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add artists.json stats.md 2>/dev/null || git add artists.json
+          git diff --cached --quiet && { echo "No change"; exit 0; }
+          git commit -m "Artist list $(python -c "import json;print(json.load(open('artists.json'))['v'])")"
+          git push
