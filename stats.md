@@ -1,15 +1,15 @@
-# 2026-11-28
+# 2026-12-04
 
-44,935 artist names (22,788 Wikidata artists kept, 77,198 lesser-known non-electronic left out; 1,281 hand-checked)
+44,980 artist names (22,811 Wikidata artists kept, 77,241 lesser-known non-electronic left out; 1,281 hand-checked)
 
 ## Lead preset
 
 - acid: 69
-- peak: 1,091
+- peak: 1,093
 - hardtechno: 36
 - minimal: 57
 - dubtechno: 21
-- melodic: 94
+- melodic: 96
 - hardstyle: 150
 - rawstyle: 25
 - hardcore: 84
@@ -17,83 +17,83 @@
 - liquid: 362
 - neuro: 34
 - jumpup: 24
-- jungle: 101
-- dubstep: 224
+- jungle: 104
+- dubstep: 223
 - riddim: 49
 - ukg: 153
 - breaks: 114
 - futurebass: 56
-- trap: 47
+- trap: 42
 - uplifting: 143
-- psy: 183
+- psy: 184
 - darkpsy: 20
 - progtrance: 247
-- deephouse: 1,611
-- techhouse: 173
+- deephouse: 1,620
+- techhouse: 178
 - basshouse: 42
-- bigroom: 934
+- bigroom: 935
 - amapiano: 35
-- synthwave: 116
+- synthwave: 115
 - electro: 650
 - ambient: 1,444
-- hiphop: 3,040
-- pop: 11,511
-- rock: 8,292
-- acoustic: 1,506
-- jazz: 4,827
-- classical: 6,488
-- latin: 843
+- hiphop: 3,050
+- pop: 11,510
+- rock: 8,298
+- acoustic: 1,507
+- jazz: 4,833
+- classical: 6,492
+- latin: 846
 - talk: 0
 
 ## Artists per Wikidata genre
 
 - 2-step garage: 8
-- Afro house: 56
-- Afrobeats: 216
-- Americana: 248
+- Afro house: 58
+- Afrobeats: 218
+- Americana: 249
 - Chicago house: 3
 - Detroit techno: 14
 - Dutch house: 21
 - French house: 30
 - Goa trance: 10
 - K-pop: 2,043
-- Latin pop: 403
-- Latin trap: 154
+- Latin pop: 404
+- Latin trap: 156
 - UK garage: 71
 - acid house: 24
 - acid techno: 15
 - acid trance: 3
-- alternative rock: 6,376
+- alternative rock: 6,377
 - amapiano: 0
-- ambient music: 543
-- bachata: 73
+- ambient music: 545
+- bachata: 74
 - bass house: 30
 - bassline: 6
 - big beat: 34
 - big room house: 30
 - bluegrass: 0
-- blues: 2,271
+- blues: 2,272
 - breakbeat: 75
-- breakcore: 18
+- breakcore: 19
 - brostep: 5
 - chillwave: 13
-- classical music: 7,785
+- classical music: 7,789
 - conscious hip hop: 0
-- contemporary R&B: 1,912
-- contemporary classical music: 377
-- country music: 3,497
-- cumbia: 130
-- dance-pop: 611
-- dancehall: 410
+- contemporary R&B: 1,918
+- contemporary classical music: 378
+- country music: 3,499
+- cumbia: 129
+- dance-pop: 614
+- dancehall: 412
 - dark ambient: 130
 - dark psytrance: 3
 - darkstep: 2
 - darksynth: 2
-- deep house: 160
+- deep house: 161
 - downtempo: 182
 - drift phonk: 5
 - drill music: 0
-- drum and bass: 277
+- drum and bass: 278
 - dub techno: 6
 - dubstep: 197
 - electro: 384
@@ -101,96 +101,96 @@
 - electro-industrial: 86
 - electroclash: 53
 - electronic body music: 84
-- electronic dance music: 792
-- electropop: 529
+- electronic dance music: 793
+- electropop: 532
 - euphoric hardstyle: 2
 - festival trap: 0
 - fidget house: 1
-- film score: 225
-- folk music: 2,637
+- film score: 226
+- folk music: 2,641
 - forest psytrance: 0
 - frenchcore: 0
 - full on: 0
 - funk: 1,190
 - future bass: 35
-- future house: 37
+- future house: 38
 - gabber: 17
-- gangsta rap: 441
+- gangsta rap: 442
 - garage house: 18
 - gqom: 3
-- grime: 111
-- grunge: 275
+- grime: 112
+- grunge: 274
 - happy hardcore: 24
-- hard rock: 2,796
+- hard rock: 2,799
 - hard techno: 9
 - hard trance: 15
 - hardcore techno: 0
-- hardstyle: 87
+- hardstyle: 88
 - heavy metal: 1
 - hip hop music: 0
-- hip-hop: 6,952
-- house music: 1,154
+- hip-hop: 6,964
+- house music: 1,161
 - indie folk: 349
-- indie pop: 1,613
-- indie rock: 4,006
+- indie pop: 1,615
+- indie rock: 4,008
 - industrial hardcore: 5
 - industrial techno: 11
 - intelligent dance music: 101
-- jazz: 15,087
+- jazz: 15,091
 - jump-up: 0
 - jumpstyle: 3
 - jungle: 32
 - liquid funk: 0
 - melodic dubstep: 2
-- melodic house: 20
-- melodic techno: 34
-- metalcore: 690
+- melodic house: 23
+- melodic techno: 35
+- metalcore: 692
 - microhouse: 7
 - minimal house: 5
 - minimal music: 1
 - minimal techno: 37
-- neo soul: 210
+- neo soul: 211
 - neurofunk: 4
 - nu skool breaks: 2
 - nu-disco: 39
-- opera: 5,502
+- opera: 5,503
 - outrun: 0
 - phonk: 23
-- pop music: 17,019
-- pop rock: 2,905
+- pop music: 17,025
+- pop rock: 2,908
 - post-dubstep: 2
 - progressive breaks: 0
-- progressive house: 204
+- progressive house: 205
 - progressive psytrance: 4
 - progressive rock: 2,061
 - progressive trance: 33
-- psychedelic trance: 99
+- psychedelic trance: 100
 - punk rock: 0
 - rawstyle: 4
-- reggae: 2,086
-- reggaeton: 503
+- reggae: 2,085
+- reggaeton: 507
 - retrowave: 0
-- rhythm and blues: 2,895
+- rhythm and blues: 2,898
 - riddim: 6
-- rock music: 13,046
-- salsa: 322
+- rock music: 13,049
+- salsa: 321
 - schranz: 0
 - singer-songwriter: 19
 - soul music: 0
 - speed garage: 1
 - speedcore: 10
-- synth-pop: 1,038
+- synth-pop: 1,040
 - synthwave: 61
-- tech house: 106
+- tech house: 109
 - tech trance: 17
-- techno: 695
+- techno: 698
 - techstep: 2
 - teen pop: 100
 - terrorcore: 1
 - trance music: 0
-- trap music: 819
-- tribal house: 4
-- trip hop: 363
+- trap music: 823
+- tribal house: 5
+- trip hop: 364
 - tropical house: 23
 - uplifting trance: 22
 - uptempo hardcore: 0
